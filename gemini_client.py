@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 from langsmith import traceable
-from tenacity import retry, stop_after_attempt, wait_exponential
+from tenacity import retry, stop_after_attempt, wait_exponential, RetryError
 
 load_dotenv()  # the keys come from .env; never print them
 
@@ -49,4 +49,44 @@ def call_gemini(message_text: str, system_instruction: str) -> dict:
       usage_metadata (prompt_token_count, candidates_token_count, total_token_count);
     - duration: the seconds the call took, including any retries.
     """
-    raise NotImplementedError("Module 1: fill in call_gemini()")
+    # Define the retry-wrapped helper function that makes the actual API call
+    @retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=1, max=4))
+    def _make_api_call(msg: str, instruction: str):
+        """Helper function with retry logic to call Gemini API."""
+        client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+        response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=msg,
+            config=types.GenerateContentConfig(system_instruction=instruction)
+        )
+        return response
+    
+    # Record start time to measure total duration including retries
+    start_time = time.time()
+    
+    # Attempt the API call with automatic retries
+    try:
+        response = _make_api_call(message_text, system_instruction)
+    except RetryError:
+        # All 3 attempts failed, raise our custom error
+        raise GeminiAPIError("Gemini API unavailable after 3 attempts")
+    
+    # Extract the reply text (empty string if none)
+    reply = getattr(response, 'text', '')
+    
+    # Extract token counts from Gemini's usage metadata
+    usage = response.usage_metadata
+    
+    # Calculate total elapsed time
+    duration = time.time() - start_time
+    
+    # Return formatted result
+    return {
+        "reply": reply,
+        "usage_metadata": {
+            "input_tokens": usage.prompt_token_count,
+            "output_tokens": usage.candidates_token_count,
+            "total_tokens": usage.total_token_count
+        },
+        "duration": duration
+    }
