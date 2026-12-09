@@ -11,7 +11,7 @@ When the Gemini response has no text (e.g., empty candidates), what should `call
 
 **Recommendation:** A - Return an empty string, as the docstring specifies `"" if there is none`. This matches the handler's expectations.
 
-[Answer]: 
+[Answer]: A "Return the empty string as it is."
 
 ---
 
@@ -26,7 +26,7 @@ Should we retry all exceptions from Gemini, or only specific ones (like network 
 
 **Recommendation:** A - Retry all exceptions during the generate_content() call. The test shows RuntimeError being retried, and in production, various transient errors can occur. After 3 attempts, we raise GeminiAPIError anyway.
 
-[Answer]: 
+[Answer]: B "Any error from the call. Make at most 3 attempts in all, waiting 1 second and then 2 seconds between them."
 
 ---
 
@@ -41,7 +41,7 @@ Should "duration" include only the successful call time, or the total time inclu
 
 **Recommendation:** A - Total elapsed time from when call_gemini() starts until it returns. The docstring says "the seconds the call took, including any retries," which is the most useful metric for understanding actual response time.
 
-[Answer]: 
+[Answer]: A  "Yes: the total time, including the retries and waits, as the docstring says."
 
 ---
 
@@ -56,7 +56,7 @@ What detail should the GeminiAPIError message contain when all retries fail?
 
 **Recommendation:** A - A simple, generic message. The task asks for "a short message," and handler.py displays a user-friendly version anyway. Including exception details could expose internal info.
 
-[Answer]: 
+[Answer]: A
 
 ---
 
@@ -71,7 +71,7 @@ Should we validate that usage_metadata exists and has the expected fields, or as
 
 **Recommendation:** A - For Module 1, assume Gemini's response always includes usage_metadata with the standard fields. This keeps the code simple and matches the test expectations. If fields are missing, let it fail naturally so we can debug.
 
-[Answer]: 
+[Answer]: B "Map them: prompt_token_count to input_tokens, candidates_token_count to output_tokens, total_token_count to total_tokens, read from usage_metadata."
 
 ---
 
@@ -86,7 +86,7 @@ The task mentions tenacity with `wait_exponential(multiplier=1, min=1, max=4)`. 
 
 **Recommendation:** A - Use the suggested parameters exactly. They give us: 1st retry after ~1s, 2nd retry after ~2s, staying within the 1-4 second range. This is reasonable for API overload scenarios.
 
-[Answer]: 
+[Answer]: A "Yes: the total time, including the retries and waits, as the docstring says."
 
 ---
 

@@ -35,11 +35,19 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1.  - UI: The page where users ask questions and see answers.
+    - Server: Connects the website to the backend.
+    - Handler: Takes the question and manages the process and errors.
+    - Gemini Client: Sends questions to Gemini and gets answers, retries if it fails, and tracks token usage.
+    - LangSmith: Tracks API calls and their cost.
+    - .env: Keeps API keys safe.
 2.
 3.
-4.
-5.
+4.If Gemini fails, it tries again 3 times with a short wait. If it still doesn't work, it shows a friendly error message instead of crashing.
+
+5.Only the user's question and system instruction go to Gemini. It should receive only the data needed to answer, not API keys or unnecessary personal information, to protect privacy.
+
 6.
-7.
+7.The cost depends on how many input and output tokens Gemini uses. The response time depends on the API and network, and we measure it in seconds. Our app shows the actual token usage and time for each answer.
+
 8.
