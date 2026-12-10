@@ -41,13 +41,61 @@ For each question, write two or three sentences in your own words, with one real
     - Gemini Client: Sends questions to Gemini and gets answers, retries if it fails, and tracks token usage.
     - LangSmith: Tracks API calls and their cost.
     - .env: Keeps API keys safe.
+
+     module 3a: 
+    Architecture of FinnacleDesk is modular:
+    - Chat Interface: To receive requests from employees.
+    - handler.py: For processing user input messages.
+    - mcp_runtime.py: For connecting to MCP tools and passing identity metadata.
+    - server.py: To expose functions such as search_handbook and get_my_expense_claims.
+    - CSV files: To store employee and expense claim information.
+
+    module 3b: 
+    It uses a privacy guard and LangGraph agent. Separate model and tool steps make execution modular, testable, and easier to control.
 2.
-3.
+3. module 3a:
+    Agent is not able to access the expense claims of other employees or select an employee ID.
+
+    Compliance:
+    - The tool takes no input from the model.
+    - Identity is derived from request metadata trusted.
+    - Claims are filtered based on authenticated employee ID.
+    - Lack of identity results in an error.
+    - Validation by Pydantic that the tool has no input fields.
+
+    module 3b :
+    It cannot access other employees' claims or exceed 4 AI calls. Code checks staff IDs before AI execution and limits calls through graph routing.
+
 4.If Gemini fails, it tries again 3 times with a short wait. If it still doesn't work, it shows a friendly error message instead of crashing.
 
-5.Only the user's question and system instruction go to Gemini. It should receive only the data needed to answer, not API keys or unnecessary personal information, to protect privacy.
+5.   Only the user's question and system instruction go to     Gemini. It should receive only the data needed to      answer, not API keys or unnecessary personal         information, to protect privacy.
+    module 3a :
+    The model processes the user’s query, information from the relevant handbook, tools’ descriptions, and required tools' results.
+    All irrelevant information should be kept secret. The claims of other workers, API keys, and all unnecessary personal data have to be secured.
+    Data minimization improves privacy and security.
 
 6.
-7.The cost depends on how many input and output tokens Gemini uses. The response time depends on the API and network, and we measure it in seconds. Our app shows the actual token usage and time for each answer.
+module 3b : LangGraph StateGraph and TypedDict. The graph controls model-tool flow, while state tracks messages, steps, tokens, results, and call counts.
 
-8.
+7.The cost depends on how many input and output tokens Gemini uses. The response time depends on the API and network, and we measure it in seconds. Our app shows the actual token usage and time for each answer.
+    module 3a: 
+    This module does not offer an accurate cost or latency estimate.
+    Cost will depend upon model used, token consumption, and API calls made.
+    Latency will depend upon the model's response time, interaction between model and MCP, and data fetching process.
+
+    Therefore, we must estimate token consumption, API cost, average response time, and p95 latency.
+
+
+    module 3b :
+    Depends on Gemini token usage and number of calls. Tool-based answers usually require 2 AI calls. A 4-call limit controls cost and latency. Exact cost and speed require measurement.
+
+8.   I developed an MCP component named get_my_expense_claims for fetching one’s own expense claims securely.
+
+    Workflow for developing this MCP component:
+    1. Understood the existing architecture.
+    2. Identified the requirements and corner cases.
+    3. Designed the implementation.
+    4. Developed the component in server.py.
+    5. Tested the functionality using automated tests.
+    6. Validated the employee-specific access and sorting.
+    7. Reviewed and committed the code.
