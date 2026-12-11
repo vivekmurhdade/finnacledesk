@@ -66,6 +66,10 @@ For each question, write two or three sentences in your own words, with one real
     module 3b :
     It cannot access other employees' claims or exceed 4 AI calls. Code checks staff IDs before AI execution and limits calls through graph routing.
 
+    module 4: 
+    The AI system is not able to accept or deny any claim. The system is governed by strict policies of python (FIN-001, FIN-003, FIN-008).
+
+
 4.If Gemini fails, it tries again 3 times with a short wait. If it still doesn't work, it shows a friendly error message instead of crashing.
 
 5.   Only the user's question and system instruction go to     Gemini. It should receive only the data needed to      answer, not API keys or unnecessary personal         information, to protect privacy.
@@ -77,17 +81,25 @@ For each question, write two or three sentences in your own words, with one real
 6.
 module 3b : LangGraph StateGraph and TypedDict. The graph controls model-tool flow, while state tracks messages, steps, tokens, results, and call counts.
 
-7.The cost depends on how many input and output tokens Gemini uses. The response time depends on the API and network, and we measure it in seconds. Our app shows the actual token usage and time for each answer.
+module 4 :
+The Collection of Pairs (Vendor, Date) will be used to detect duplication effectively in average O(1) time.
+
+7.  The cost depends on how many input and output tokens Gemini uses. The
+     response time depends on the API and network, and we measure it in seconds. Our app shows the actual token usage and time for each answer.
+
+
     module 3a: 
     This module does not offer an accurate cost or latency estimate.
     Cost will depend upon model used, token consumption, and API calls made.
     Latency will depend upon the model's response time, interaction between model and MCP, and data fetching process.
-
     Therefore, we must estimate token consumption, API cost, average response time, and p95 latency.
-
 
     module 3b :
     Depends on Gemini token usage and number of calls. Tool-based answers usually require 2 AI calls. A 4-call limit controls cost and latency. Exact cost and speed require measurement.
+
+
+    module 4: Python rule checking is minimal. Gemini API cost and latency are dependent on receipt processing. Figures are not provided.
+
 
 8.   I developed an MCP component named get_my_expense_claims for fetching one’s own expense claims securely.
 
@@ -99,3 +111,5 @@ module 3b : LangGraph StateGraph and TypedDict. The graph controls model-tool fl
     5. Tested the functionality using automated tests.
     6. Validated the employee-specific access and sorting.
     7. Reviewed and committed the code.
+
+module 4: I built a receipt-based claim validation system using Gemini for receipt reading and Python rules for decisions, verified through automated tests.
