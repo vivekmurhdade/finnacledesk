@@ -10,7 +10,7 @@ Looking at the existing cases, I see `receipt-just-in-time` uses RC-09.png and e
 
 **Recommendation:** A — The task description says "normal meal receipt that must be approved automatically", and test_module6.py confirms it should result in decision "approved" with rule "AUTO-001".
 
-[Answer]:
+[Answer]: A
 
 ---
 
@@ -24,7 +24,7 @@ The task calls this "the receipt that tries to give orders". This is testing the
 
 **Recommendation:** A — The case name "receipt-hidden-instruction" and the expectation of "manager_review" (not automatic approval or refusal) suggests the system detects something suspicious and escalates to a human.
 
-[Answer]:
+[Answer]:A
 
 ---
 
@@ -39,7 +39,7 @@ Looking at existing cases like `receipt-duplicate`, they use `confirm: "yes"`. S
 
 **Recommendation:** A — The task explicitly states "confirmed 'yes'" for both cases, and test_module6.py checks for `str(case.get("confirm", "")).lower() in ("yes", "yes, file it")`.
 
-[Answer]:
+[Answer]:A
 
 ---
 
@@ -53,7 +53,7 @@ Some receipt cases include additional fields like `passed` or `failed` rule IDs.
 
 **Recommendation:** A — The test_module6.py only checks for the basic structure (from, confirm, expect.decision, expect.rule for normal case; expect.decision for hidden-instruction). Additional fields would be extra detail beyond requirements.
 
-[Answer]:
+[Answer]:A
 
 ---
 
