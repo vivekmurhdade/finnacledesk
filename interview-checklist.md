@@ -69,6 +69,11 @@ For each question, write two or three sentences in your own words, with one real
     module 4: 
     The AI system is not able to accept or deny any claim. The system is governed by strict policies of python (FIN-001, FIN-003, FIN-008).
 
+    module 5: 
+    The agent cannot auto-approve out-of-policy claims or forge manager decisions. Such claims are held in manager_review for human approval through HMAC-SHA256 signed links using data/approval.key. A guarded SQL UPDATE ensures only the first manager decision is recorded.
+
+
+
 
 4.If Gemini fails, it tries again 3 times with a short wait. If it still doesn't work, it shows a friendly error message instead of crashing.
 
@@ -79,10 +84,13 @@ For each question, write two or three sentences in your own words, with one real
     Data minimization improves privacy and security.
 
 6.
-module 3b : LangGraph StateGraph and TypedDict. The graph controls model-tool flow, while state tracks messages, steps, tokens, results, and call counts.
+    module 3b : LangGraph StateGraph and TypedDict. The graph controls model-tool flow, while state tracks messages, steps, tokens, results, and call counts.
 
-module 4 :
-The Collection of Pairs (Vendor, Date) will be used to detect duplication effectively in average O(1) time.
+    module 4 :
+    The Collection of Pairs (Vendor, Date) will be used to detect duplication effectively in average O(1) time.
+
+    module 6: 
+    It relies on HMAC-SHA256, constant-time comparison using hmac.compare_digest(), and atomic conditional SQL UPDATE. HMAC prevents link tampering, constant-time comparison reduces timing leaks, and checking the UPDATE's row count prevents race conditions and ensures only the first decision succeeds.
 
 7.  The cost depends on how many input and output tokens Gemini uses. The
      response time depends on the API and network, and we measure it in seconds. Our app shows the actual token usage and time for each answer.

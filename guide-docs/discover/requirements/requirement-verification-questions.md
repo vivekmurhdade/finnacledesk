@@ -10,7 +10,7 @@ When checking if a token is expired, should a token be rejected when `now` equal
 
 **Why A:** The test `test_an_expired_link_is_refused()` checks both `NOW - 1` and `NOW` as expired cases, confirming that a token expires at the exact moment, not after. This is the standard interpretation: "valid until" means the boundary itself is invalid.
 
-[Answer]: 
+[Answer]: A 
 
 ---
 
@@ -24,7 +24,7 @@ The token pattern is `claim_id.decision.expiry.signature`. Should `check_token()
 
 **Why A:** The docstring says "claim IDs look like EXP-0035" and the test `test_a_badly_formed_token_is_refused()` includes malformed examples. The given `TOKEN_PATTERN` in `approvals.py` explicitly captures `(EXP-\d+)`, showing this is the expected form.
 
-[Answer]: 
+[Answer]: A
 
 ---
 
@@ -38,7 +38,7 @@ Should `check_token()` handle empty strings, None, or whitespace-only tokens by 
 
 **Why A:** The test includes `""` as a badly formed token that returns `("invalid", "", "")`. Early validation is clearer and safer than relying on exceptions during parsing.
 
-[Answer]: 
+[Answer]: A
 
 ---
 
@@ -52,7 +52,7 @@ The rules require `hmac.compare_digest()` for signature comparison. Should this 
 
 **Why A:** Timing attacks work by measuring how long a comparison takes to reveal which bytes matched. This matters for the secret signature, but not for public fields like claim_id or decision. The rule explicitly says "compare signatures with hmac.compare_digest", not "compare all fields".
 
-[Answer]: 
+[Answer]: A
 
 ---
 
@@ -66,7 +66,7 @@ The WHERE clause must include `status = 'manager_review'`. Should `record_decisi
 
 **Why A:** The rule says "one guarded UPDATE" with no separate read. The test `test_a_claim_that_is_not_waiting_is_never_changed()` shows a claim with status 'refused' returns False and doesn't change. If the claim doesn't exist, the UPDATE finds nothing and returns False, which is correct behavior. No separate read is needed.
 
-[Answer]: 
+[Answer]: A
 
 ---
 
