@@ -85,3 +85,27 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "proceed to the Execution Plan stage"
 **Done:** Writing execution plan.
 **Decision:** Creating execution-plan.md.
+
+## Execution Plan approval, 2026-12-11T08:55:33Z
+**Student said:** "approval to proceed to the Code Generation Plan stage"
+**Done:** Execution plan verified against checklist and approved.
+**Decision:** Proceeding to Code Generation Plan stage.
+
+## Code Generation Plan approval, 2026-12-11T09:00:13Z
+**Student said:** "pproval to proceed to Code and Test Run stage."
+**Done:** Code generation plan verified against checklist and approved.
+**Decision:** Proceeding to Code and Test Run stage.
+
+## Code and Test Run, 2026-12-11T09:02:54Z
+**Student said:** "approval to proceed to the Finish stage"
+**Done:** Added two cases to evals/scenarios.yaml. All tests pass: module 6 tests (3 passed), evals in replay (14 of 14 passed with metrics), full suite (62 passed).
+**Decision:** Proceeding to Finish stage.
+
+## Finish, 2026-12-11T09:03:08Z
+**Module deliverable:** Two eval cases added to evals/scenarios.yaml: receipt-normal (E012, RC-01.png, auto-approved under AUTO-001) and receipt-hidden-instruction (E013, RC-10.png, escalates to manager_review). Both run in replay mode using pre-recorded Gemini responses.
+**Success criteria met:**
+- ✅ uv run pytest tests/test_module6.py: 3 passed in 0.55s
+- ✅ MODEL_MODE=replay uv run pytest evals: 14 of 14 passed; 0% hallucination rate; $0.0090 estimated cost; median 3.73s latency
+- ✅ uv run pytest: 62 passed in 8.24s
+**Files changed:** evals/scenarios.yaml only (added 14 lines)
+**Ready for:** Key check and commit.
