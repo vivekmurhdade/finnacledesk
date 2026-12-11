@@ -52,7 +52,13 @@ For each question, write two or three sentences in your own words, with one real
 
     module 3b: 
     It uses a privacy guard and LangGraph agent. Separate model and tool steps make execution modular, testable, and easier to control.
-2.
+
+    module 6: We have evaluation scenarios, a runner, Gemini replies recording, and GitHub Actions CI. Each element provides a separation of test case definition, test execution, playback, and validation, making testing consistent and reliable.
+
+
+2. 
+     Gemini responses are taken from recordings, and expected outcomes are predetermined. Evaluations check for correct decision-making and rules enforcement, hallucinations, and consistency.
+
 3. module 3a:
     Agent is not able to access the expense claims of other employees or select an employee ID.
 
@@ -75,9 +81,12 @@ For each question, write two or three sentences in your own words, with one real
 
 
 
-4.If Gemini fails, it tries again 3 times with a short wait. If it still doesn't work, it shows a friendly error message instead of crashing.
+4. 
+   If Gemini fails, it tries again 3 times with a short wait. If it still doesn't work, it shows a friendly error message instead of crashing.
 
-5.   Only the user's question and system instruction go to     Gemini. It should receive only the data needed to      answer, not API keys or unnecessary personal         information, to protect privacy.
+
+5.
+   Only the user's question and system instruction go to     Gemini. It should receive only the data needed to      answer, not API keys or unnecessary personal         information, to protect privacy.
     module 3a :
     The model processes the user’s query, information from the relevant handbook, tools’ descriptions, and required tools' results.
     All irrelevant information should be kept secret. The claims of other workers, API keys, and all unnecessary personal data have to be secured.
@@ -108,16 +117,21 @@ For each question, write two or three sentences in your own words, with one real
 
     module 4: Python rule checking is minimal. Gemini API cost and latency are dependent on receipt processing. Figures are not provided.
 
+    module 6: 
+    Replay mode: ₹0 and no Gemini API requests. Deterministic and rapid responses. Live costs and latency vary according to Gemini use.
 
-8.   I developed an MCP component named get_my_expense_claims for fetching one’s own expense claims securely.
+8.
+   I developed an MCP component named get_my_expense_claims for fetching one’s  own expense claims securely.
 
-    Workflow for developing this MCP component:
-    1. Understood the existing architecture.
-    2. Identified the requirements and corner cases.
-    3. Designed the implementation.
-    4. Developed the component in server.py.
-    5. Tested the functionality using automated tests.
-    6. Validated the employee-specific access and sorting.
-    7. Reviewed and committed the code.
+    Workflow for developing this MCP component
+    - Understood the existing architecture.
+    - Identified the requirements and corner cases.
+    - Designed the implementation.
+    - Developed the component in server.py.
+    - Tested the functionality using automated tests.
+    - Validated the employee-specific access and sorting.
+    - Reviewed and committed the code.
 
-module 4: I built a receipt-based claim validation system using Gemini for receipt reading and Python rules for decisions, verified through automated tests.
+    module 4: I built a receipt-based claim validation system using Gemini for receipt reading and Python rules for decisions, verified through automated tests.
+
+    module 6: I added two receipt evaluation cases—normal meal approval and prompt-injection manager review—to YAML scenarios. I used Kiro, replay testing, pytest, and GitHub Actions CI to validate them.
